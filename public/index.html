@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar-MA" dir="rtl"><head><meta charset="utf-8">
+<title>الهمة في حفظ القرآن</title>
+<meta name="claude:search" content="A Quran app in Moroccan Darija for the Warsh reading, for reading and for memorising. Home shows completion percentages. White or dark mushaf pages with tajwid colours, a khatma tracker, a daily portion, recitation audio, live listening that marks missed or wrong words, spaced review and similar verses. Like Tarteel, hifz tracker, تسميع, ورش.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b5563"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-180.png">
+<style>
+@font-face{font-family:Warsh;src:url(fonts/warsh.woff2) format("woff2");font-display:block}
+@font-face{font-family:Readex;font-weight:160 700;src:url(fonts/readex-pro-arabic.woff2) format("woff2");unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Readex;font-weight:160 700;src:url(fonts/readex-pro-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Kufi;font-weight:400 700;src:url(fonts/reem-kufi-arabic.woff2) format("woff2");unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Kufi;font-weight:400 700;src:url(fonts/reem-kufi-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+:root{color-scheme:light;--bg:#fff;--page:#fff;--field:#e9f2f3;--line:#c3d8db;--ink:#10252a;--soft:#4d666c;--head:#0b5563;--teal:#0b7285;--saf:#ffc64a;--on:#10252a;--pom:#c0203f;--l1:#f3dfa6;--l2:#ffc64a;--l3:#0b7285;--bad:#e0647b;
+--t-madd:#d0202e;--t-ghunna:#0a8a3a;--t-ikhfa:#b4540a;--t-qalqala:#1668d6;--t-idgham:#7d8a8e}
+:root[data-mode=dark]{color-scheme:dark;--bg:#0f1a1e;--page:#152429;--field:#1c3036;--line:#33505a;--ink:#f0f4f1;--soft:#a9bfc4;--head:#0a2a32;--teal:#4fb7c9;--pom:#ff7f93;--l1:#6b5f38;--l2:#c79a3a;--l3:#4fb7c9;--bad:#ff7f93;
+--t-madd:#ff7b7b;--t-ghunna:#5fd487;--t-ikhfa:#ffab5c;--t-qalqala:#7db7ff;--t-idgham:#93a3a8}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Readex,Tahoma,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:Kufi,Readex,sans-serif;font-weight:600;line-height:1.25;margin:0}
+h1{font-size:clamp(19px,4.4vw,30px)}h2{font-size:25px}h3{font-size:19px}p{margin:0;max-width:62ch}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border:0;border-radius:10px;background:var(--field);cursor:pointer}
+button:hover{filter:brightness(.96)}button:disabled{opacity:.5;cursor:default}
+button.go{background:var(--saf);color:var(--on);font-weight:600}
+button.quiet{background:none;box-shadow:inset 0 0 0 1px var(--line)}
+button[aria-pressed=true]{background:var(--teal);color:var(--bg)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+input,select,textarea{min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--page);font-size:16px}
+input[type=number]{width:92px}textarea{width:100%}
+header{background:var(--head);color:#fff}header>div,main{max-width:1200px;margin:auto;padding:14px 16px}
+header>div{display:flex;flex-wrap:wrap;gap:10px;align-items:center}header img{width:42px;height:42px;border-radius:11px}header h1{flex:1 1 90px}
+header button{background:#ffffff24;color:#fff;font-size:14px;padding:6px 12px}
+main{display:grid;gap:34px;padding-top:24px}
+nav{position:fixed;inset:auto 0 0;background:var(--page);border-top:1px solid var(--line);display:flex;justify-content:center;gap:4px;padding:8px;padding-bottom:max(8px,env(safe-area-inset-bottom));z-index:5}
+nav button{flex:1 1 0;max-width:150px;background:none;padding:8px 2px;color:var(--soft);font-size:14px}
+nav button[aria-current=page]{background:var(--head);color:#fff;font-weight:600}
+.two{display:grid;gap:28px;align-items:start}@media(min-width:900px){.two{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.between{justify-content:space-between}.stack{display:grid;gap:14px}.soft{color:var(--soft)}.small{font-size:14px}
+/* mushaf page */
+.louh{background:var(--page);border:2px solid var(--teal);outline:1px solid var(--teal);outline-offset:-8px;border-radius:4px;padding:26px clamp(18px,4vw,44px) 28px}
+.louh>h2{font-size:17px;text-align:center;font-weight:500;color:var(--teal)}
+.louh .band{font-size:22px;background:var(--field);padding:8px;margin-top:14px;color:var(--ink)}
+.reader{max-width:760px;margin:auto;width:100%}.full .q{max-height:none;overflow:visible}.folio{text-align:center;color:var(--soft);max-width:none;margin-top:12px}
+.turn{justify-content:center}
+.q{font-family:Warsh,"Amiri Quran",serif;font-size:calc(clamp(25px,4.7vw,33px)*var(--qs,1));line-height:2.1;text-align:justify;text-align-last:center;margin:6px 0 0;max-width:none;max-height:min(66vh,620px);overflow-y:auto;scrollbar-width:thin}
+.q.bas{text-align:center;overflow:visible}.q .a{border-radius:8px;cursor:pointer}.q .a.on{background:color-mix(in srgb,var(--saf) 32%,transparent)}.q .end{white-space:nowrap;color:var(--teal)}
+::highlight(madd){color:var(--t-madd)}::highlight(ghunna){color:var(--t-ghunna)}::highlight(ikhfa){color:var(--t-ikhfa)}::highlight(qalqala){color:var(--t-qalqala)}::highlight(idgham){color:var(--t-idgham)}
+.w{border-radius:6px}.w.hid{color:#0000;background:linear-gradient(#0000 72%,var(--line) 72% 76%,#0000 76%)}
+.w.miss,.w.wrong{color:var(--pom);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.42em}.w.miss{text-decoration-style:dashed}
+/* home */
+.rings{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:14px;justify-items:center}
+.ring{width:100%;max-width:230px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--v)*1%),var(--field) 0)}
+.ring>div{width:80%;height:80%;border-radius:50%;background:var(--bg);display:grid;place-content:center;text-align:center;line-height:1.35}
+.ring b{font:600 clamp(24px,6vw,46px)/1.1 Kufi,sans-serif}.ring span{font-size:clamp(13px,2.4vw,15px);color:var(--soft);padding-inline:6px}
+.week{display:grid;grid-template-columns:repeat(14,1fr);gap:5px;height:130px}.week div{display:flex;flex-direction:column;justify-content:flex-end;text-align:center}.week i{background:var(--teal);border-radius:4px 4px 0 0;min-height:3px}.week span{font-size:13px;color:var(--soft)}
+.juz{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px}.juz div{padding:8px;border-radius:8px;display:grid;text-align:center;line-height:1.4;background:linear-gradient(0deg,color-mix(in srgb,var(--teal) 38%,var(--field)) var(--v),var(--field) 0)}.juz span{font-size:13px;color:var(--soft)}
+.bar{height:12px;border-radius:6px;background:var(--field);overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:22px;counter-reset:s}.steps>li{counter-increment:s;padding-inline-start:46px;position:relative;display:grid;gap:10px}
+.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:var(--bg);font-weight:600}
+.heat{display:grid;grid-template-columns:repeat(auto-fill,minmax(15px,1fr));gap:3px}.heat b{height:20px;border-radius:3px;background:var(--field);cursor:pointer}
+.heat .l1{background:var(--l1)}.heat .l2{background:var(--l2)}.heat .l3{background:var(--l3)}.heat .bad{background:var(--bad)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px}.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;background:var(--c)}
+.list{list-style:none;margin:0;padding:0}.list li{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.setup{background:var(--field);border-radius:14px;padding:20px;display:grid;gap:18px}.setup button:not(.go):not([aria-pressed=true]){background:var(--page)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{padding:6px 12px;font-size:15px}
+.pair{display:grid;gap:4px;padding:18px 0;border-bottom:1px solid var(--line)}.pair p{font:25px/2.1 Warsh,serif;max-width:none}.pair mark{background:var(--saf);color:var(--on);border-radius:5px}
+#mic{min-height:64px;font-size:19px;padding-inline:28px}#mic.live{background:var(--pom);color:var(--bg)}
+.level{height:6px;border-radius:3px;background:var(--field);overflow:hidden}.level i{display:block;height:100%;width:0;background:var(--pom)}
+.stat{font:600 44px/1.1 Kufi,sans-serif;color:var(--teal)}
+footer{max-width:1200px;margin:auto;padding:24px 16px;color:var(--soft);font-size:14px}footer a{color:inherit}
+@media(max-width:480px){header>div{gap:7px}header h1{font-size:18px}header button{padding:6px 9px;font-size:13px}}
+</style></head><body>
+<header><div><img src="icon.svg" alt=""><h1>الهمة في حفظ القرآن</h1><button id="theme">وضع داكن</button><button id="gear">الإعدادات</button><claude-header></claude-header></div></header>
+<main id="main"><p>كنحلو المصحف…</p></main>
+<nav id="nav" aria-label="الأقسام"></nav>
+<footer>النص والخط: مجمع الملك فهد لطباعة المصحف الشريف، رواية ورش. القراءة: ياسين الجزائري، من <a href="https://everyayah.com">everyayah.com</a>. التعرف على التلاوة: موديل <a href="https://huggingface.co/muhdur/tilawi-fastconformer-quran">Tilawi FastConformer</a> على أساس NVIDIA (CC BY 4.0)، تبدل شوية باش يخدم فالمتصفح.</footer>
+<audio id="au" preload="auto"></audio>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body></html>

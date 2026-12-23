@@ -1,0 +1,8 @@
+/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  X-Content-Type-Options: nosniff
+/asr/*
+  Cache-Control: public, max-age=86400
+/pack/*
+  Cache-Control: public, max-age=2592000
