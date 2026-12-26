@@ -152,7 +152,7 @@ function tajwid() {
 
 /* ---------- audio ---------- */
 let queue = [], loops = 3, speed = 1, hide = 0;
-const local = i => Q[i].s <= 2 || Q[i].s >= 78;
+const local = i => Q[i].s <= 3 || Q[i].s >= 78;
 // Recordings are numbered by the Hafs count; Q[i].h maps each Warsh ayah to its files.
 // They ship joined in packs of about 2 MB; pack/index.json gives [pack, start, length].
 let index = null; const packs = {}, urls = {};
@@ -160,7 +160,7 @@ const get = (u, how) => fetch(u).then(r => { if (!r.ok) throw r.status; return r
 const pack = n => packs[n] ||= get('pack/' + n + '.mp3', 'arrayBuffer').catch(e => { delete packs[n]; throw e; });
 async function src(s, h) {
   const f = String(s).padStart(3, '0') + String(h).padStart(3, '0');
-  if (s > 2 && s < 78) return 'https://everyayah.com/data/warsh/warsh_yassin_al_jazaery_64kbps/' + f + '.mp3';
+  if (s > 3 && s < 78) return 'https://everyayah.com/data/warsh/warsh_yassin_al_jazaery_64kbps/' + f + '.mp3';
   if (urls[f]) return urls[f];
   index ||= get('pack/index.json', 'json').catch(e => { index = null; throw e; });
   const [n, a, l] = (await index)[f];
@@ -205,7 +205,7 @@ const V = {
     ${fin ? '<p class="soft">إلا بقات ليك الهمة، هاهو الورد الجاي قدامك. ولا راجع اللي فات.</p>' : ''}
     <ol class="steps">
       <li><h3>اسمع</h3><div class="row"><button data-play="شغل القراءة" id="listen">شغل القراءة</button><label>كل آية <select id="loops">${[1, 3, 5, 10].map(x => `<option ${x === loops ? 'selected' : ''} value="${x}">${ar(x)} ${x === 1 ? 'مرة' : 'مرات'}</option>`).join('')}</select></label><label>السرعة <select id="speed">${[[.8, 'بالمهل'], [1, 'عادية'], [1.2, 'مزروبة']].map(([v, l]) => `<option ${v === speed ? 'selected' : ''} value="${v}">${l}</option>`).join('')}</select></label></div>
-      ${local(w[0]) || !hosted ? '<p class="small soft">ورك على أي آية باش تسمعها بوحدها.</p>' : '<p class="small soft">الصوت كاين هنا غير فالفاتحة والبقرة وجزء عم.</p>'}</li>
+      ${local(w[0]) || !hosted ? '<p class="small soft">ورك على أي آية باش تسمعها بوحدها.</p>' : '<p class="small soft">الصوت كاين هنا غير فالفاتحة والبقرة وآل عمران وجزء عم.</p>'}</li>
       <li><h3>خبي الكلمات شوية بشوية</h3><div class="row">${[[0, 'كامل'], [.3, 'خبي شوية'], [.6, 'خبي بزاف'], [1, 'خبي كلشي']].map(([v, l]) => `<button data-hide="${v}" aria-pressed="${v === hide}">${l}</button>`).join('')}</div></li>
       <li><h3>سمّع من حفظك</h3><div><button class="go" data-tasmi="${w}" data-new="1">بدا التسميع</button></div></li>
     </ol><p id="say" role="status"></p>${key4()}</div></div>` : `<h2>ختمتي القرآن كامل، تبارك الله</h2>`)
@@ -263,7 +263,7 @@ const V = {
       <h3>اختار من فين لفين</h3><div class="row"><label>من <input type="number" id="from" min="1" max="${count(s)}" value="${Q[i].a}"></label><label>حتى <input type="number" id="to" min="1" max="${count(s)}" value="${Q[j].a}"></label></div>
       <div class="row"><button class="go" id="rt">سمّع</button><button data-play="شغل القراءة" id="rp">شغل القراءة</button><button id="rk">علمهم محفوظين</button><button id="ru" class="quiet">حيد العلامة</button></div>
       ${S.target === s ? '<p class="soft">هاد السورة هي اللي كتحفظ دابا.</p>' : '<div><button id="tg" class="quiet">بدا نحفظ هاد السورة</button></div>'}
-      ${local(i) || !hosted ? '' : '<p class="small soft">الصوت كاين هنا غير فالفاتحة والبقرة وجزء عم. التسميع خدام فكاع السور.</p>'}<p id="say" role="status"></p></div></div>`;
+      ${local(i) || !hosted ? '' : '<p class="small soft">الصوت كاين هنا غير فالفاتحة والبقرة وآل عمران وجزء عم. التسميع خدام فكاع السور.</p>'}<p id="say" role="status"></p></div></div>`;
   },
   review() {
     const d = due(), weak = Q.map((q, i) => [i, st(i)]).filter(x => x[1] && x[1][2]).sort((a, b) => b[1][2] - a[1][2]).slice(0, 15), any = Object.keys(S.a).length;
